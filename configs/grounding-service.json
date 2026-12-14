@@ -1,0 +1,65 @@
+{
+  "seed": 690,
+  "resolution": {"width": 1280, "height": 720},
+  "model_cache": "~/phase1/model-cache",
+  "local_files_only": true,
+  "attention": "sdpa",
+  "gui_actor_source": {
+    "repository": "https://github.com/microsoft/GUI-Actor.git",
+    "revision": "23f27214d5043bc79dce3523af030364aadc4a0e",
+    "checkout_path": "~/phase1/upstream/GUI-Actor"
+  },
+  "limits": {
+    "image_bytes": 12582912,
+    "command_chars": 512,
+    "http_timeout_seconds": 10
+  },
+  "models": {
+    "actor-fp16": {
+      "family": "gui_actor",
+      "deployment_mode": "dense-original",
+      "budget": "dense-1196",
+      "id": "microsoft/GUI-Actor-2B-Qwen2-VL",
+      "revision": "8f87b366d004425a9823502553e2097c71116ece",
+      "source_revision": "23f27214d5043bc79dce3523af030364aadc4a0e",
+      "dtype": "float16",
+      "quantization": "none",
+      "expected_base_weights_sha256": "63c798ba4fe73c9a92c4d15fa58ca9739774d83bfcd7911d5d2c58310fbd9146",
+      "expected_base_config_sha256": "9257be0c7c2905e7c073f1e488815f4d707535db8ab3c5f5b38c6e790a0b2da4"
+    },
+    "actor-fixed25-original": {
+      "family": "gui_actor_token_pruned",
+      "deployment_mode": "original-fixed25",
+      "id": "microsoft/GUI-Actor-2B-Qwen2-VL",
+      "revision": "8f87b366d004425a9823502553e2097c71116ece",
+      "source_revision": "23f27214d5043bc79dce3523af030364aadc4a0e",
+      "dtype": "float16",
+      "quantization": "none",
+      "width": 1280,
+      "height": 720,
+      "keep_groups": 299,
+      "total_groups": 1196,
+      "selector": "grounding.token_pruning_forward.fast_select",
+      "expected_base_weights_sha256": "63c798ba4fe73c9a92c4d15fa58ca9739774d83bfcd7911d5d2c58310fbd9146",
+      "expected_base_config_sha256": "9257be0c7c2905e7c073f1e488815f4d707535db8ab3c5f5b38c6e790a0b2da4"
+    },
+    "actor-fixed25-adapted": {
+      "family": "gui_actor_token_pruned",
+      "deployment_mode": "adapted-fixed25",
+      "id": "microsoft/GUI-Actor-2B-Qwen2-VL",
+      "revision": "8f87b366d004425a9823502553e2097c71116ece",
+      "source_revision": "23f27214d5043bc79dce3523af030364aadc4a0e",
+      "dtype": "float16",
+      "quantization": "none",
+      "width": 1280,
+      "height": 720,
+      "keep_groups": 299,
+      "total_groups": 1196,
+      "selector": "grounding.token_pruning_forward.fast_select",
+      "expected_base_weights_sha256": "63c798ba4fe73c9a92c4d15fa58ca9739774d83bfcd7911d5d2c58310fbd9146",
+      "expected_base_config_sha256": "9257be0c7c2905e7c073f1e488815f4d707535db8ab3c5f5b38c6e790a0b2da4",
+      "adaptation_checkpoint": "~/phase3/final-voice-evaluation/checkpoint/epoch-3.pt",
+      "expected_adaptation_sha256": "98ab7474a275b40809edcb027a1aa3ed7bfadad6e70fedbbb6a03a997400175a"
+    }
+  }
+}
