@@ -1,0 +1,46 @@
+# Local environments and generated Python files
+/.venv/
+**/__pycache__/
+*.py[cod]
+/.cache/
+/cache/
+
+# Local experiment data, model assets, screenshots and recordings
+/runs/
+/fixtures/
+/models/
+/artifacts/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.gguf
+*.bin
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.qcow2
+*.img
+*.iso
+*.engine
+*.plan
+
+# Credentials and generated environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+/credentials/
+/.ssh/
+
+# Local instructions and report artifacts stay in the working copy only
+/AGENTS.md
+/PROGRESS.md
+/docs/
+/reports/

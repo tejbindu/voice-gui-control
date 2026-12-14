@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-gui-control"
+version = "0.1.0"
+description = "Text-driven Linux GUI grounding experiment harness"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10"]
+
+[project.optional-dependencies]
+speech = [
+    "faster-whisper==1.2.1",
+    "ctranslate2==4.9.2",
+    "tokenizers==0.21.4",
+    "av==17.1.0",
+    "sentencepiece==0.2.3",
+]
+
+[tool.setuptools.packages.find]
+include = ["voice_control*", "student_models*", "grounding*"]
